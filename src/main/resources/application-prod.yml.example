@@ -26,3 +26,10 @@ match:
 logging:
   level:
     root: info
+
+# 배포 환경에서는 API 문서 비공개
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

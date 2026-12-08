@@ -46,6 +46,14 @@ match:
     endpoint: /ws/notifications
     allowed-origins: "*"
 
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
 management:
   endpoints:
     web:
