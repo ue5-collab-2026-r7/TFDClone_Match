@@ -1,0 +1,53 @@
+# ============================================================
+# 공통 설정 (모든 프로필에 적용)
+# 환경별 값은 application-{profile}.yml 에서 덮어쓴다.
+# ============================================================
+spring:
+  application:
+    name: tfdclone-match
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        default_batch_fetch_size: 100
+
+  jackson:
+    time-zone: Asia/Seoul
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+# ------------------------------------------------------------
+# 매치메이킹 서비스 전용 설정 (커스텀)
+# ------------------------------------------------------------
+match:
+  user:
+    tag-length: 4                 # 닉네임#1234 의 태그 자릿수
+  party:
+    max-size: 4                   # 파티 최대 인원
+    invite-ttl-seconds: 60        # 파티 초대 유효 시간
+  recruit:
+    max-open-per-user: 1          # 유저당 동시 모집글 수
+  queue:
+    poll-interval-ms: 1000        # 매칭 큐 처리 주기
+  ticket:
+    ttl-seconds: 30               # 보스전 입장권 유효 시간 (발급 → 데디 서버 verify 까지)
+  dedicated-server:
+    api-key: ${DEDICATED_SERVER_API_KEY}   # UE 데디 서버 → 매치 서버 호출 시 헤더 인증 키
+    heartbeat-timeout-seconds: 15          # 이 시간 동안 heartbeat 없으면 서버를 풀에서 제외
+  websocket:
+    endpoint: /ws/notifications
+    allowed-origins: "*"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

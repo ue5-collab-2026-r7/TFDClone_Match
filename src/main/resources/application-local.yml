@@ -1,0 +1,29 @@
+# ============================================================
+# local: 개인 PC 개발용 (docker-compose 로 MySQL/Redis 실행)
+# 실행: ./gradlew bootRun   (기본 프로필이 local)
+# ============================================================
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/${DB_NAME:tfd_match}?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: ${DB_USERNAME:tfd}
+    password: ${DB_PASSWORD:tfd1234}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update          # 로컬에서만 자동 스키마 반영
+    show-sql: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+match:
+  dedicated-server:
+    api-key: ${DEDICATED_SERVER_API_KEY:local-dev-key}   # 로컬은 기본값 허용
+
+logging:
+  level:
+    com.tfdclone.tfdclone_match: debug
+    org.hibernate.SQL: debug
