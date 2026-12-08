@@ -50,3 +50,5 @@ cp .env.example .env
 docker compose up -d        # MySQL + Redis
 ./gradlew bootRun           # 기본 프로필 local
 ```
+
+> 설정 파일(`application*.yml`)은 git에 올라가지 않는다. 처음 받았다면 `src/main/resources`의 `*.yml.example`을 복사해 `.example`을 뗀 이름으로 만든 뒤 DB 정보를 채운다.
