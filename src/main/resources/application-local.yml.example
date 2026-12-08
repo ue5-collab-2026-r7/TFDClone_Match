@@ -3,6 +3,9 @@
 # 실행: ./gradlew bootRun   (기본 프로필이 local)
 # ============================================================
 spring:
+  mvc:
+    log-resolved-exception: true   # 400 등 처리된 예외도 콘솔에 WARN 로그
+
   datasource:
     url: jdbc:mysql://localhost:3306/${DB_NAME:tfd_match}?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
     username: ${DB_USERNAME:tfd}
